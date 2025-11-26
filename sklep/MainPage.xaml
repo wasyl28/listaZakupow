@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sklep.MainPage">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Entry x:Name="NameEntry" Placeholder="Nazwa produktu"/>
+        <Entry x:Name="PriceEntry" Placeholder="Cena produktu"/>
+        <Stepper x:Name="QuantityStepper"
+                 Minimum="1"
+                 Maximum="100"
+                 Increment="1"
+                 Value="1"/>
+        <Label Text="{Binding Source={x:Reference QuantityStepper}, Path=Value, StringFormat='Ilość: {0}'}"/>
+        <Button Text="Dodaj" Clicked="OnAddClicked"/>
+
+        <CollectionView x:Name="ProductsView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="#ccc" Padding="10" Margin="5">
+                        <Grid ColumnDefinitions="2*,Auto,Auto,Auto" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="{Binding Name}"/>
+                            <Label Grid.Column="1" Text="{Binding Price, StringFormat='{}{0:C}'}"/>
+                            <Label Grid.Column="2" Text="{Binding Total, StringFormat='{}{0:C}'}"/>
+                            <Button Grid.Column="3" Text="Usuń" Clicked="OnRemoveClicked" CommandParameter="{Binding}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="TotalSumLabel" FontSize="20" FontAttributes="Bold" Text="Suma: 0 zł"/>
+
+
+
+    </VerticalStackLayout>    
+
+ 
+</ContentPage>
